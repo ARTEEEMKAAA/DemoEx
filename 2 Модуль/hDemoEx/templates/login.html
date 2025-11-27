@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ООО «Обувь» - Вход</title>
+    <style>
+        body { 
+            font-family: "Times New Roman", serif; 
+            background-color: #FFFFFF; 
+            margin: 0; 
+            padding: 20px;
+        }
+        .container { 
+            max-width: 400px; 
+            margin: 100px auto; 
+            padding: 20px;
+            background-color: #7FFF00;
+            border-radius: 5px;
+        }
+        h1 { 
+            text-align: center; 
+            color: #000; 
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+        }
+        input[type="text"], input[type="password"] { 
+            width: 100%; 
+            padding: 8px; 
+            border: 1px solid #ddd; 
+            border-radius: 3px;
+            font-family: "Times New Roman", serif;
+        }
+        button { 
+            width: 100%; 
+            padding: 10px; 
+            background-color: #00FA9A; 
+            border: none; 
+            border-radius: 3px; 
+            cursor: pointer;
+            font-family: "Times New Roman", serif;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        .error { 
+            color: red; 
+            text-align: center; 
+            margin-bottom: 15px;
+        }
+        .guest-btn { 
+            background-color: #FFFFFF; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ООО «Обувь»</h1>
+        <h2>Вход в систему</h2>
+        
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST" action="/auth">
+            <div class="form-group">
+                <label>Логин:</label>
+                <input type="text" name="login" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль:</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Войти</button>
+        </form>
+        
+        <button onclick="location.href='/guest'" class="guest-btn">Войти как гость</button>
+    </div>
+</body>
+</html>

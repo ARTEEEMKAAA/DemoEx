@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ООО «Обувь» - Товары</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: "Times New Roman", serif; background: #FFFFFF; margin: 0; }
+        .header { background: #7FFF00; padding: 10px 20px; display: flex; justify-content: space-between; }
+        .controls, .admin-controls { background: #FFFFFF; padding: 10px 20px; border-bottom: 1px solid #ddd; }
+        .admin-controls { background: #f8f9fa; border-bottom: 2px solid #00FA9A; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+        .high-discount { background: #2E8B57; }
+        .out-of-stock { background: #ADD8E6; }
+        .discount-price { color: red; text-decoration: line-through; }
+        .final-price { color: black; font-weight: bold; }
+        .product-image { max-width: 60px; max-height: 60px; }
+        button { background: #00FA9A; border: none; padding: 5px 10px; cursor: pointer; margin: 2px; font-family: "Times New Roman", serif; }
+        .admin-btn { background: #2E8B57; color: white; }
+        .edit-btn { background: #007bff; color: white; }
+        .delete-btn { background: #dc3545; color: white; }
+        input, select { font-family: "Times New Roman", serif; padding: 5px; margin: 0 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="user-info">Пользователь: {{ user_name }} ({{ user_role }})</div>
+        <div><button onclick="location.href='/logout'">Выйти</button></div>
+    </div>
+
+    {% if user_role in ['manager', 'admin'] %}
+    <div class="controls">
+        <form method="GET" action="/products">
+            <input type="text" name="search" placeholder="Поиск..." value="{{ search }}">
+            <select name="sort_by">
+                <option value="name" {% if sort_by=='name' %}selected{% endif %}>По названию</option>
+                <option value="price" {% if sort_by=='price' %}selected{% endif %}>По цене</option>
+                <option value="category" {% if sort_by=='category' %}selected{% endif %}>По категории</option>
+            </select>
+            <button type="submit">Применить</button>
+            <button type="button" onclick="location.href='/products'">Сбросить</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if user_role == 'admin' %}
+    <div class="admin-controls">
+        <strong>Панель администратора:</strong>
+        <button class="admin-btn" onclick="location.href='/admin/add_product'">Добавить товар</button>
+        <button class="admin-btn" onclick="location.href='/admin/orders'">Управление заказами</button>
+        <button class="admin-btn" onclick="location.href='/admin/users'">Управление пользователями</button>
+    </div>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Фото</th><th>Артикул</th><th>Наименование</th><th>Категория</th>
+                <th>Описание</th><th>Производитель</th><th>Поставщик</th><th>Цена</th>
+                <th>Ед. изм.</th><th>Количество</th><th>Скидка</th>
+                {% if user_role == 'admin' %}<th>Действия</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr class="{% if product[9]==0 %}out-of-stock{% elif product[8]>15 %}high-discount{% endif %}">
+                <td>{{ product[0] }}</td>
+                <td><img src="{{ url_for('static', filename='photos/' + (product[11] if product[11] else 'picture.png')) }}" alt="Фото" class="product-image"></td>
+                <td>{{ product[1] }}</td><td>{{ product[2] }}</td><td>{{ product[7] }}</td><td>{{ product[10] }}</td>
+                <td>{{ product[6] }}</td><td>{{ product[5] }}</td>
+                <td>{% if product[8]>0 %}<span class="discount-price">{{ product[4] }}₽</span><span class="final-price">{{ (product[4]*(1-product[8]/100))|round|int }}₽</span>{% else %}{{ product[4] }}₽{% endif %}</td>
+                <td>{{ product[3] }}</td>
+                <td>{% if product[9]==0 %}Нет в наличии{% else %}{{ product[9] }}{% endif %}</td>
+                <td>{{ product[8] }}%</td>
+                {% if user_role == 'admin' %}
+                <td>
+                    <button class="edit-btn" onclick="location.href='/admin/edit_product/{{ product[0] }}'">Ред.</button>
+                    <button class="delete-btn" onclick="if(confirm('Удалить?'))location.href='/admin/delete_product/{{ product[0] }}'">Удл.</button>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Управление заказами</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: "Times New Roman", serif; background-color: #FFFFFF; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        button { background-color: #00FA9A; border: none; padding: 5px 10px; cursor: pointer; margin: 2px; }
+        .btn-back { background-color: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Управление заказами</h1>
+    <button class="btn-back" onclick="location.href='/products'">Назад к товарам</button>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID заказа</th>
+                <th>Артикулы товаров</th>
+                <th>Дата заказа</th>
+                <th>Дата поставки</th>
+                <th>ФИО клиента</th>
+                <th>Код пункта выдачи</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order[0] if order[0] else 'N/A' }}</td>
+                <td>{{ order[1] if order[1] else 'N/A' }}</td>
+                <td>{{ order[2] if order[2] else 'N/A' }}</td>
+                <td>{{ order[3] if order[3] else 'N/A' }}</td>
+                <td>{{ order[4] if order[4] else 'N/A' }}</td>
+                <td>{{ order[5] if order[5] else 'N/A' }}</td>
+                <td>{{ order[6] if order[6] else 'N/A' }}</td>
+                <td>
+                    <button>Редактировать</button>
+                    <button>Удалить</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

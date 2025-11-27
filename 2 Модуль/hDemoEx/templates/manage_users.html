@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Управление пользователями</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: "Times New Roman", serif; background-color: #FFFFFF; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        button { background-color: #00FA9A; border: none; padding: 5px 10px; cursor: pointer; margin: 2px; }
+        .btn-back { background-color: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Управление пользователями</h1>
+    <button class="btn-back" onclick="location.href='/products'">Назад к товарам</button>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Роль</th>
+                <th>ФИО</th>
+                <th>Логин</th>
+                <th>Пароль</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2] }}</td>
+                <td>{{ user[3] }}</td>
+                <td>••••••••</td>
+                <td>
+                    <button>Редактировать</button>
+                    <button>Удалить</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
